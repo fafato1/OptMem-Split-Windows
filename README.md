@@ -60,6 +60,7 @@ use `--global` only for what would still be true tomorrow in a repository you ha
 ```
 ~/.optmem/
   memo              the tool: one file of Python 3, no dependencies
+  memo.cmd          Windows shim created by the installer (PowerShell / cmd.exe)
   memory/           the global memory (create with `memo init`)
     LOG.txt         every memory, one per line, append-only, never edited
     TREE/           the summaries: a cache, rebuildable from the log alone
@@ -89,22 +90,26 @@ Set `$MEMORY_DIR` to pin a single store and skip scoping — a synced folder, a 
 
 ## The prompt
 
-This is what the installer prints, and the whole of the integration.
+This is what the installer prints, and the whole of the integration. The
+installer fills in the exact runnable command for your machine
+(`C:\Users\<you>\.optmem\memo.cmd` on Windows, `python "C:\Users\<you>\.optmem\memo"`
+if your username contains spaces, or `~/.optmem/memo` on macOS/Linux) — paste
+what the installer prints rather than copying this example verbatim.
 
 ```markdown
 ## Memory
 
 Your memory is OptMem:
-- The tool is `~/.optmem/memo`
+- The tool is `C:\Users\<you>\.optmem\memo.cmd`
 - Every project you work in has its own memory
-- One global memory, `~/.optmem/memory`, follows you into all of them
+- One global memory, `~\.optmem\memory`, follows you into all of them
 
 OptMem outlives every session, compaction, model and vendor change.
 Without it you do not know who you are, or what was decided and tried.
 
 ### At startup: activating OptMem (mandatory)
 
-Run `~/.optmem/memo wake` before any other tool call, in every session, and
+Run `C:\Users\<you>\.optmem\memo.cmd wake` before any other tool call, in every session, and
 then do exactly what it prints, to the end of its output. It reads the
 global memory first, then the memory of the project you are in.
 
@@ -113,7 +118,7 @@ do not run it again.
 
 ### While working: register memories (mandatory)
 
-Call `~/.optmem/memo note "<1 line, max 280 bytes>"` whenever you learn
+Call `C:\Users\<you>\.optmem\memo.cmd note "<1 line, max 280 bytes>"` whenever you learn
 something new, or something worth keeping happens. That covers a task
 worth real effort, a fact or insight the user teaches you, anything you
 learn about their life (even indirectly), any event of lasting effect.
@@ -127,19 +132,19 @@ lesson -- write it to that project.
 
 Do not register redundant memories.
 
-If `~/.optmem/memo note` asks a compression: do it before your next action.
+If `C:\Users\<you>\.optmem\memo.cmd note` asks a compression: do it before your next action.
 
 Never edit or delete a memory directory: the tool manages it.
 
 ### When you need an old memory: search, or navigate
 
-`~/.optmem/memo recall <regex>` searches every memory, word for word. It and
+`C:\Users\<you>\.optmem\memo.cmd recall <regex>` searches every memory, word for word. It and
 `zoom` below read the project memory; put `--global` first for the
 global one.
 
 Your memories also form a binary tree: #0-1, #2-3 ... exist as one-line
 summaries, pairs of those as #0-3, and so on -- every `#a-b` line wake
-prints is one node of it. `~/.optmem/memo zoom <a-b>` opens a node into its
+prints is one node of it. `C:\Users\<you>\.optmem\memo.cmd zoom <a-b>` opens a node into its
 two halves, down to the raw memories.
 
 ### If you're a subagent: skip everything above
