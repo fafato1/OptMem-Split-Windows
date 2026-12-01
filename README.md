@@ -2,21 +2,29 @@
 
 Permanent memory for AI agents. A 400-ish-token prompt, a script, plug and play.
 
-This fork of [VictorTaelin/OptMem](https://github.com/VictorTaelin/OptMem) flips the default: **one memory store per project**, plus one global memory that follows you everywhere. Project first; `--global` for the rest.
+This fork of [Texarkanine/OptMem-Split](https://github.com/Texarkanine/OptMem-Split) (itself a fork of [VictorTaelin/OptMem](https://github.com/VictorTaelin/OptMem)) was created to help Windows users run OptMem natively out of the box — with a PowerShell installer (`install.ps1`), a `memo.cmd` shim, Git Bash support, and directly runnable Windows commands (no WSL required). Like OptMem-Split, it defaults to **one memory store per project**, plus one global memory that follows you everywhere. Project first; `--global` for the rest.
 
 ![how OptMem works](anim/optmem.gif)
 
 ## Install
 
+macOS / Linux (and Git Bash / WSL):
+
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Texarkanine/OptMem-Split/main.split/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/fafato1/OptMem-Split-Windows/main.split/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/fafato1/OptMem-Split-Windows/main.split/install.ps1 | iex
 ```
 
 It prints a `## Memory` block. Paste that at the top of your agent's
 `AGENTS.md` (or `CLAUDE.md`), and you are done. Run the same line again to
 update.
 
-The tool lands at `~/.optmem/memo`; put `~/.optmem` on `PATH` to type `memo`.
+The tool lands at `~/.optmem/memo` (plus `~/.optmem/memo.cmd` on Windows); put `~/.optmem` on `PATH` to type `memo`.
 
 ## Commands
 
